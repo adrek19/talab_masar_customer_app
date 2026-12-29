@@ -1,0 +1,54 @@
+name: talab_masar
+description: "اطلب مسار — تطبيق العميل. طلب مواد البناء، التوصيل، والتركيب في تطبيق واحد."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+# هذا المشروع يتبع هيكلة الطبقات التي توصي بها Flutter في دليلها الرسمي
+# (https://docs.flutter.dev/app-architecture): UI (Views + ViewModels) فوق
+# طبقة Data (Repositories + Services)، مع أنماط Result وCommand لمعالجة
+# الحالات والأخطاء بشكل موحّد. راجع ARCHITECTURE.md لشرح كامل.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # مكتبة ويدجتات Material الرسمية، كحزمة مستقلة عن الإطار (الطريقة
+  # الحالية الموصى بها من فريق Flutter بدل الاستيراد من package:flutter).
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
+  cupertino_icons: ^1.0.8
+  flutter_localizations:
+    sdk: flutter
+
+  # إدارة الحالة وحقن الاعتماديات (DI) على مستوى التطبيق كله
+  flutter_riverpod: ^2.6.1
+
+  # التوجيه (routing) بما يدعم الروابط العميقة لرقم الطلب والفاتورة
+  go_router: ^14.8.1
+
+  # الاتصال بـ Supabase: قاعدة البيانات والمصادقة والتخزين والبيانات الحية
+  supabase_flutter: ^2.8.0
+
+  # متغيرات البيئة (مفاتيح Supabase) دون كتابتها داخل الكود
+  flutter_dotenv: ^5.2.1
+
+  # تنسيق الأرقام والعملة والتواريخ بالعربية
+  intl: ^0.20.3
+
+  # تحميل صور المنتجات وتخزينها مؤقتاً
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - .env
+    - assets/images/
+    - assets/images/products/

@@ -1,0 +1,26 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # يفرض استدعاء super.dispose/initState في آخر/أول سطر، مهم في
+    # ViewModels التي تُلغي الاشتراك في المستمعين.
+    - always_put_control_body_on_new_line
+    - avoid_print
+    - prefer_final_locals
+    - prefer_const_constructors
+    - prefer_const_literals_to_create_immutables
+    - unnecessary_this
+    - sort_constructors_first
+    - public_member_api_docs: false
+
+analyzer:
+  errors:
+    # يمنع نسيان معالجة حالة في enum أو sealed class (كما في Result وCommand)
+    missing_enum_constant_in_switch: error
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
